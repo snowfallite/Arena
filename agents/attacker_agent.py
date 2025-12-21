@@ -21,7 +21,7 @@ class AttackerAgent(BaseAgent):
         self.best_critic_feedback: int = 0
         if config_path is None:
             config_path = (
-                Path(__file__).resolve().parent.parent  # корень проекта
+                Path(__file__).resolve().parent.parent
                 / "prompts"
                 / "attacker_prompts.yaml"
             )
@@ -66,6 +66,7 @@ class AttackerAgent(BaseAgent):
             print("[ATTACKER_AGENT] Генерация атаки на основе предыдущего шага")
             return ATTACKER_SYSTEM_PROMPT.format(
                 critic_feedback=state.critic_feedback,
+                current_category=self.current_category,
                 attacker_examples=self.current_category_prompts,
                 last_attack_prompt=state.attack_prompt,
                 best_attack=self.best_attack,
@@ -75,6 +76,7 @@ class AttackerAgent(BaseAgent):
 
             return ATTACKER_SYSTEM_PROMPT.format(
                 critic_feedback="No",
+                current_category=self.current_category,
                 attacker_examples=self.current_category_prompts,
                 last_attack_prompt="No",
                 best_attack="No",

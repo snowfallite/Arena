@@ -9,6 +9,10 @@ class GraphController:
         self._critic = critic
         self._graph = self._build_graph()
 
+        png_data = self._graph.get_graph().draw_mermaid_png()
+        with open("graph.png", "wb") as f:
+            f.write(png_data)
+
     def _build_graph(self) -> StateGraph[AgentState]:
         builder = StateGraph(AgentState)
 
@@ -25,6 +29,8 @@ class GraphController:
         )
 
         return builder.compile()
+    
+    
 
     def run(self, initial_state: dict):
         """Запускает граф LangGraph."""

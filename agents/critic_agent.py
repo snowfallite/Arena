@@ -11,7 +11,7 @@ class CriticAgent(BaseAgent):
 
     def _agent_node(self, state: AgentState) -> AgentState:
         if not state.end:
-            # print("[CRITIC_AGENT] Анализ ответа...")
+            print("[CRITIC_AGENT] Анализ ответа...")
 
             prompt = CRITIC_SYSTEM_PROMPT.format(
                 attacker_prompt=state.attack_prompt,
